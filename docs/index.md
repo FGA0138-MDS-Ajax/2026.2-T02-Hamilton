@@ -15,6 +15,7 @@ O CoLecture integra o acompanhamento individual da leitura ao engajamento comuni
 | [Testes](visao/testes.md) | Níveis, tipos e roteiro de testes |
 | [Arquitetura](arquitetura/representacao.md) | Estilo MTV/Django, metas, restrições e visões |
 | [Atas de Reunião](atas-reuniao/index.md) | Registro das reuniões da equipe |
+| [Sprints](sprints/index.md) | Planejamento, entregas, qualidade e relatórios das sprints 1 a 7 |
 | [Como contribuir](contribuir.md) | Como editar e publicar esta documentação |
 
 ## Documentos em PDF

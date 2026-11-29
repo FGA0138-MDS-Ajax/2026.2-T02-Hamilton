@@ -67,7 +67,7 @@ A execução operacional das validações é estruturada na forma de um Roteiro 
 Cada caso de teste estabelece um comportamento esperado (Resultado Previsto). Durante a bateria de testes, a equipe registra a resposta observada na aplicação (Resultado Realizado). O critério de avaliação obedece à seguinte lógica de controle de qualidade:
 
 ● **Resultado Previsto = Resultado Realizado => Teste Aprovado (Ausência de defeitos)**  
-● **Resultado Previsto ≠ Resultado Realizado => Teste Reprovado Defeito identificado**  
+● **Resultado Previsto ≠ Resultado Realizado => Teste Reprovado (Defeito identificado)**  
 
 Sempre que o resultado obtido diferir do previsto, um apontamento de defeito é registrado pela equipe e deverá ser corrigido ou na mesma sprint ou na sprint seguinte. A funcionalidade afetada é submetida à correção pela equipe de desenvolvimento e inserida na esteira de retestes até que o Resultado Realizado iguale-se ao Previsto, autorizando a promoção do código para a branch main.
 

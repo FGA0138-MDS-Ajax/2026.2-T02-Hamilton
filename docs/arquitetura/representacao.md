@@ -30,10 +30,10 @@ A Tabela 1 reúne os termos específicos do domínio do CoLecture utilizados ao 
 
 | Termo | Definição |
 | ----- | --------- |
-| Comunidade | Conjunto de usuários que lêem e discutem o mesmo livro ou tema. Termo adotado em substituição a "grupo", "sala" e "sala de leitura”. |
+| Comunidade | Conjunto de usuários que leem e discutem o mesmo livro ou tema. Termo adotado em substituição a "grupo", "sala" e "sala de leitura”. |
 | Leitor | Usuário autenticado comum. |
 | Moderador | Usuário com permissão para remover conteúdo e gerenciar as comunidades que modera. |
-| Administrador | Usuário distinto do leitor, que gerencia comunidades, usuários e livros |
+| Administrador | Usuário distinto do leitor, que gerencia comunidades, usuários e livros. |
 | Visitante | Usuário não autenticado. |
 | Ofensiva | Número de dias consecutivos em que o leitor registrou progresso de leitura. |
 | Conquistas | Superação de desafios estabelecidos que liberam um ícone no perfil. |

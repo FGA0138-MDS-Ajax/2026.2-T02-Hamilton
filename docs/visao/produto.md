@@ -10,7 +10,7 @@ Nesse contexto, é válido pensar em formas de auxiliar pessoas interessadas em 
 
 De acordo com Zhou et al. (2023), na pesquisa *“The promise of using study-together groups to promote engagement and performance in online courses: Experimental evidence on academic and non-cognitive outcomes”*, alunos que participam de grupos de estudo apresentam um maior senso de pertencimento e melhoria no desempenho acadêmico em contraste com os que estudam desacompanhados. Dessa forma, é notável que as atividades efetuadas coletivamente incentivam uma melhor manutenção dos hábitos, o que pode ser igualmente aplicado no contexto da leitura.
 
-Apesar do interesse pela leitura de um indivíduo ser um ponto crucial para a construção do hábito, sua manutenção depende de diversos fatores como rotina, ambiente, motivação e principalmente à forma como o progresso é acompanhado. O usuário pode apresentar dificuldades em definir e cumprir horários consistentemente, avaliar sua evolução e manter-se envolvido com a leitura ao longo do tempo. Além disso, a ausência de um ambiente social que permita uma interação constante e significativa com outros leitores pode limitar oportunidades de compartilhamento e incentivo mútuo cruciais para o novo leitor.
+Apesar do interesse pela leitura de um indivíduo ser um ponto crucial para a construção do hábito, sua manutenção depende de diversos fatores como rotina, ambiente, motivação e, principalmente, da forma como o progresso é acompanhado. O usuário pode apresentar dificuldades em definir e cumprir horários consistentemente, avaliar sua evolução e manter-se envolvido com a leitura ao longo do tempo. Além disso, a ausência de um ambiente social que permita uma interação constante e significativa com outros leitores pode limitar oportunidades de compartilhamento e incentivo mútuo cruciais para o novo leitor.
 
 ![Diagrama de Ishikawa descrevendo o problema](../img/visao-fig1-ishikawa.png)
 
@@ -49,7 +49,7 @@ Entre suas principais funcionalidades, estão a apresentação e descoberta de l
 
 ## Posição do produto
 
-*Quadro 3: Declaração de posição do produto.*
+*Quadro 2: Declaração de posição do produto.*
 
 | Elemento | Definição |
 | -------- | --------- |
@@ -58,7 +58,7 @@ Entre suas principais funcionalidades, estão a apresentação e descoberta de l
 | **O CoLecture:** | É uma aplicação WEB responsiva voltada para o desenvolvimento e manutenção do hábito da leitura. |
 | **Que:** | Permite registrar e acompanhar o progresso individual e coletivo dos leitores, descobrir livros e comunidades de interesse e participar de objetivos compartilhados e manter a constância da prática por meio de sistemas de ofensivas, insígnias e notificações de acompanhamento. |
 | **Ao contrário:** | De ferramentas isoladas como planilhas, registros pessoais ou plataformas que concentram as metas e o acompanhamento do progresso no usuário individual |
-| **Nosso produto:** | Realiza a integração acompanhamento individual, sistema de recompensa, objetivos coletivos e interação social em um só ambiente, permitindo que o progresso de cada usuário contribua para os objetivos da comunidade. |
+| **Nosso produto:** | Realiza a integração entre acompanhamento individual, sistema de recompensa, objetivos coletivos e interação social em um só ambiente, permitindo que o progresso de cada usuário contribua para os objetivos da comunidade. |
 
 **Público-alvo:** pessoas interessadas em desenvolver e/ou manter o hábito de leitura, porém apresentam dificuldades relacionadas à organização da prática, definição de metas, acompanhamento do progresso, manutenção do engajamento e interação participativa com outros leitores:
 
@@ -72,7 +72,7 @@ e) *Compatibilidade com trabalho em equipe:* sentem-se motivadas a executar uma 
 
 ### Com e sem a solução
 
-*Quadro 2 - Comparação do desenvolvimento e manutenção do hábito da leitura com e sem a solução proposta.*
+*Quadro 3 - Comparação do desenvolvimento e manutenção do hábito da leitura com e sem a solução proposta.*
 
 | Com a solução proposta | Sem a solução proposta |
 | ---------------------- | ---------------------- |

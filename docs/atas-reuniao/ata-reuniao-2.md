@@ -42,4 +42,4 @@ Haverá integração entre front-end e back-end, conectando as páginas e interf
 - Desenvolver as páginas de login, perfil/editar perfil e editar perfis do administrador.
 - Realizar a integração entre front-end e back-end.
 
-**Responsáveis e prazos:** a definir/registrar pelo grupo.
+**Responsáveis e prazos:** Toda a equipe; prazo de conclusão até o fim da Sprint 1 (14/10/2026).

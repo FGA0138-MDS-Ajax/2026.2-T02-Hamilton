@@ -5,8 +5,8 @@
 | Título   | Valor                                                           |
 | -------- | --------------------------------------------------------------- |
 | Sprint   | 1                                                               |
-| Objetivo | Permitir que usuários registrem contas e se façam autenticação. |
-| Período  | 08/10/2026 a 15/10/2026                                         |
+| Objetivo | Permitir que usuários registrem contas e façam autenticação.    |
+| Período  | 07/10/2026 a 14/10/2026                                         |
 
 ## 2. Planejamentos e resultados
 

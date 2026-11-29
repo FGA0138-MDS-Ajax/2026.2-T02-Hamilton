@@ -8,7 +8,7 @@
 | **Data** | 25/11/2026 |
 | **Horário** | 18:30 às 19:30 |
 | **Local** | Google Meet |
-| **Redator** | Ricieri |
+| **Redator** | Henrique |
 | **Participantes** | Ana Clara Teixeira Guimarães, Arthur Miguel Silva Rocha, Gabriel Sayd de Santana Lombas Macedo, Guilherme Ribeiro Almeida, Henrique Catharino Nunes de Mendonça, Jônatas Maciel da Silva Alves, Letícia da Silva Pereira, Ricieri Artur Vasconcellos Vieira |
 
 ## 1. Pauta
@@ -34,6 +34,10 @@ Algumas das correções não foram publicadas ou concluídas. São elas:
 ### 2.3 Testes
 
 Foram corrigidos os 2 erros apontados pelo grupo inspetor nos testes, conforme consta a ata da reunião 7.
+
+## 3. Planejamento da Apresentação
+
+Ficou alinhado que a equipe realizará a apresentação com o software em execução no ambiente local, demonstrando as principais jornadas de usuário (cadastro, catálogo, comunidades, metas, ofensiva e insígnias) e a arquitetura do projeto.
 
 ## 4. Encerramento
 

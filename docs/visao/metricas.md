@@ -33,7 +33,7 @@ O Quadro 12 define o primeiro objetivo de medição. O objeto medido são os req
 | --------- | ------- | ------- | ------------------ | -------------- | ------- |
 | Taxa de conclusão dos requisitos | (Requisitos concluídos ÷ Requisitos planejados) × 100 | Porcentagem de requisitos | Ao final de cada sprint | Ao fim de cada sprint, no mínimo 70% dos requisitos planejados concluídos; ao fim da Sprint 6, no mínimo 90% | Permite acompanhar o andamento ao longo de todo o projeto e identificar atrasos cedo. Quando o valor ficar abaixo de 70%, aciona o replanejamento previsto na Seção 2.6 |
 
-O Quadro 13 apresenta a métrica associada a esse objetivo, a taxa de conclusão dos requisitos, calculada pela razão entre os requisitos concluídos e os planejados ao final de cada sprint. Espera-se no mínimo 70% de conclusão em cada sprint e 90% ao final da Sprint 6. Um valor abaixo de 70% aciona os critérios de replanejamento descritos na Seção 2.6.
+O Quadro 14 apresenta a métrica associada a esse objetivo, a taxa de conclusão dos requisitos, calculada pela razão entre os requisitos concluídos e os planejados ao final de cada sprint. Espera-se no mínimo 70% de conclusão em cada sprint e 90% ao final da Sprint 6. Um valor abaixo de 70% aciona os critérios de replanejamento descritos na Seção 2.6.
 
 ## Objetivo 2 - Avaliar a qualidade de software
 
@@ -46,7 +46,7 @@ O Quadro 13 apresenta a métrica associada a esse objetivo, a taxa de conclusão
 | Ponto de vista | Analistas de Qualidade e desenvolvedores |
 | Ambiente | Sprints 1 a 6, com os testes executados no ambiente de desenvolvimento local e na branch sprintN, pelos analistas de qualidade e desenvolvedores |
 
-O Quadro 14 define o segundo objetivo, voltado à qualidade do software. O objeto são as funcionalidades implementadas, e o propósito é identificar defeitos a cada sprint para orientar as correções antes da entrega. O ponto de vista é o dos analistas de qualidade e dos desenvolvedores, e os testes ocorrem no ambiente local e na branch sprintN.
+O Quadro 15 define o segundo objetivo, voltado à qualidade do software. O objeto são as funcionalidades implementadas, e o propósito é identificar defeitos a cada sprint para orientar as correções antes da entrega. O ponto de vista é o dos analistas de qualidade e dos desenvolvedores, e os testes ocorrem no ambiente local e na branch sprintN.
 
 *Quadro 16: Questões do Objetivo 2.*
 
@@ -77,7 +77,7 @@ O Quadro 17 detalha a métrica de densidade de defeitos, obtida pela divisão do
 | Ponto de vista | Analistas de qualidade e desenvolvedores |
 | Ambiente | Sprints 1 a 6, com os testes executados no ambiente de desenvolvimento e na branch sprintN, pelos analistas de qualidade e desenvolvedores |
 
-O Quadro 16 define o terceiro objetivo, que trata da cobertura dos testes. O objeto são os requisitos do sistema, e o propósito é verificar se todos os requisitos implementados foram contemplados pelos testes, de modo que nenhuma funcionalidade seja entregue sem validação.
+O Quadro 18 define o terceiro objetivo, que trata da cobertura dos testes. O objeto são os requisitos do sistema, e o propósito é verificar se todos os requisitos implementados foram contemplados pelos testes, de modo que nenhuma funcionalidade seja entregue sem validação.
 
 *Quadro 19: Questões do Objetivo 3.*
 
@@ -94,4 +94,4 @@ O Quadro 16 define o terceiro objetivo, que trata da cobertura dos testes. O obj
 | --------- | ------- | ------- | ------------------ | -------------- | ------- |
 | Cobertura de testes | (Requisitos testados ÷ Requisitos implementados) × 100 | Porcentagem de requisitos | Ao final de cada sprint | 100% dos requisitos implementados testados em cada sprint, que devem ser testados antes da entrega da sprint | Permite verificar se todos os requisitos implementados foram contemplados nos testes. Um valor abaixo de 100% indica requisitos sem validação, que devem ser testados antes da entrega da sprint |
 
-O Quadro 17 apresenta a métrica de cobertura de testes, calculada pela razão entre os requisitos testados e os implementados em cada sprint. A meta é de 100%; qualquer valor inferior indica requisitos ainda sem validação, que devem ser testados antes da entrega da sprint.
+O Quadro 20 apresenta a métrica de cobertura de testes, calculada pela razão entre os requisitos testados e os implementados em cada sprint. A meta é de 100%; qualquer valor inferior indica requisitos ainda sem validação, que devem ser testados antes da entrega da sprint.

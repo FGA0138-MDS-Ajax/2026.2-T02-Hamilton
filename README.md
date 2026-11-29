@@ -84,8 +84,6 @@ Acesse [http://127.0.0.1:8000](http://127.0.0.1:8000). A página recarrega sozin
 2. Adicione uma linha na tabela de `docs/atas-reuniao/index.md` (data e texto da ata como link; `{ target="_blank" }` abre em nova aba).
 3. Registre o arquivo no `nav` do `mkdocs.yml`.
 
-<!-- # TO-DO: Adicionar as figuras (diagramas) dos documentos de Visão e Arquitetura em docs/assets/ -->
-
 ---
 
 ## Publicação
@@ -115,7 +113,10 @@ docs/ (branch)
     ├── stylesheets/extra.css     # Paleta preto, branco e cinza
     ├── visao/                    # Documento de Visão (produto, projeto, escopo, métricas, testes)
     ├── arquitetura/              # Documento de Arquitetura (representação, metas, visões)
-    └── atas-reuniao/             # Tabela de atas (index.md) e uma página por ata
+    ├── atas-reuniao/             # Tabela de atas (index.md) e uma página por ata
+    ├── sprints/                  # Visão geral (index.md) e relatórios das sprints 1 a 7
+    ├── documentos/               # Documentos consolidados em formato PDF
+    └── img/                      # Diagramas e figuras da documentação
 ```
 
 ---

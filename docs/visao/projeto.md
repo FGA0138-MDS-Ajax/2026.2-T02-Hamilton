@@ -34,7 +34,7 @@ Como apoio ao processo, a equipe usa o Teams ou Discord para comunicação e reu
 | Analista de Qualidade | Garantir a qualidade do produto, garantir o cumprimento do conceito de pronto, realizar inspeções de código, executar e auditar os casos de teste e registrar os resultados e defeitos nos relatórios de sprint | Letícia | Letícia, Ricieri, Gabriel |
 | Engenheiro de dados | Projetar, organizar e manter a estrutura dos dados, definir e implementar soluções para armazenamento e manipulação dos dados | Guilherme | Guilherme, Ricieri, Ana Clara, Gabriel |
 
-## Planejamento das Fases e/ou Iterações do Projeto
+## Planejamento das Fases e/ou Iterações do Projeto {: #planejamento-das-sprints }
 
 *Quadro 6: Planejamento do desenvolvimento do projeto.*
 
@@ -42,11 +42,11 @@ Como apoio ao processo, a equipe usa o Teams ou Discord para comunicação e reu
 | :----: | ----------------- | :---------: | :------: | --------------- | ------------ | :---------: |
 | Sprint 1 | Cadastro e gerenciamento de usuário | 07/10/2026 | 14/10/2026 | R01 - cadastro e login; R02 - admin editar usuário; R03 - admin inicial via seed; R04 - página de login | Desenvolvedores, analistas de requisitos e analistas de qualidade | 100% |
 | Sprint 2 | Gestão de catálogo e avaliação de livros | 15/10/2026 | 21/10/2026 | R05 - Registrar livros; R06 - Pesquisar e filtrar; R07 - avaliar livros; R08 - páginas de registro de livros e avaliações | Desenvolvedores, analistas de requisitos e analistas de qualidade | 100% |
-| Sprint 3 | Manter Comunidades | 22/10/2026 | 28/10/2026 | R09 - Manter Comunidade; R10 - Página de comunidade; | Desenvolvedores, analistas de requisitos e analistas de qualidade | 100% |
+| Sprint 3 | Manter Comunidades | 22/10/2026 | 28/10/2026 | R09 - Manter Comunidade; R10 - Página de comunidade | Desenvolvedores, analistas de requisitos e analistas de qualidade | 100% |
 | Sprint 4 | Metas de leitura e fóruns | 29/10/2026 | 04/11/2026 | R11 - Criar meta de leitura; R12 - Manter fórum; R13 - Visualizar metas ativas/encerradas; R14 - Moderar fórum. | Desenvolvedores, analistas de requisitos e analistas de qualidade | 100% |
 | Sprint 5 | Acompanhamento de progresso e ofensivas de leitura | 05/11/2026 | 11/11/2026 | R15 - Registrar livro como lido; R16 - Registrar progresso diário; R17 - Ofensivas; R18 - Página de leitura e livros já lidos. | Desenvolvedores e analistas de qualidade | 100% |
 | Sprint 6 | Sistema de conquistas, recomendações e testes | 12/11/2026 | 18/11/2026 | R19 - Insígnias; R20 - Recomendações por tema; R21 - Notificações e logs; R22 - Teste e documentação. | Desenvolvedores, engenheiro de dados e analistas de qualidade | 100% |
-| Sprint 7 | | 19/11/2026 | 25/11/2026 | R23 – Ajustes finais e apresentação do produto. | Toda a equipe | 100% |
+| Sprint 7 | Ajustes finais e apresentação | 19/11/2026 | 25/11/2026 | R23 – Ajustes finais e apresentação do produto. | Toda a equipe | 100% |
 
 Além das sprints, o cronograma prevê dois marcos de controle:
 

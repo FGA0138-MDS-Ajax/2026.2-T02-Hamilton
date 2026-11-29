@@ -14,10 +14,10 @@ Clique no nome da sprint para abrir o relatório completo.
 | 4 | Metas de leitura e fóruns | 29/10/2026 a 04/11/2026 | R11 a R14 (+ débitos R09 e R10) | [Sprint 4](sprint4.md) |
 | 5 | Acompanhamento de progresso e ofensivas | 05/11/2026 a 11/11/2026 | R15 a R18 (+ débitos R08, R09, R11 a R13) | [Sprint 5](sprint5.md) |
 | 6 | Conquistas, recomendações e testes | 12/11/2026 a 18/11/2026 | R19 a R22 | [Sprint 6](sprint6.md) |
-| 7 | Ajustes finais e apresentação | 19/11/2026 a 25/11/2026 | R23 | [Sprint 7](sprint7.md) |
+| 7 | Ajustes finais e apresentação | 19/11/2026 a 25/11/2026 | R23 (+ débito R22) | [Sprint 7](sprint7.md) |
 
 !!! note
-    Datas e requisitos seguem o [planejamento das sprints](../visao/projeto.md#planejamento-das-sprints) e o [backlog do produto](../visao/escopo.md#backlog-do-produto). As sprints 2 a 7 estão como esqueleto, com os campos _a preencher_ completados ao fim de cada sprint.
+    Datas e requisitos seguem o [planejamento das sprints](../visao/projeto.md#planejamento-das-sprints) e o [backlog do produto](../visao/escopo.md#backlog-do-produto). Todas as sprints (1 a 7) foram concluídas, com seus dados, métricas de qualidade e cobertura de testes consolidados.
 
 ## Marcos de controle
 
