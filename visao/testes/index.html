@@ -1,0 +1,2877 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação do CoLecture, plataforma web de leitura social (MDS 2026.2, UnB)">
+      
+      
+        <meta name="author" content="Grupo Hamilton">
+      
+      
+      
+        <link rel="prev" href="../metricas/">
+      
+      
+        <link rel="next" href="../../arquitetura/representacao/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Testes - CoLecture</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#testes-de-software" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="CoLecture" class="md-header__button md-logo" aria-label="CoLecture" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CoLecture
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Hamilton" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    2026.2-T02-Hamilton
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../produto/" class="md-tabs__link">
+          
+  
+  
+  Visão do Produto e do Projeto
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../arquitetura/representacao/" class="md-tabs__link">
+          
+  
+  
+  Arquitetura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../atas-reuniao/" class="md-tabs__link">
+          
+  
+  
+  Atas de Reunião
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sprints/" class="md-tabs__link">
+          
+  
+  
+  Sprints
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contribuir/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Como contribuir
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CoLecture" class="md-nav__button md-logo" aria-label="CoLecture" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CoLecture
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Hamilton" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    2026.2-T02-Hamilton
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e do Projeto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visão do Produto e do Projeto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../produto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projeto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projeto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../escopo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escopo e Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas (GQM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#niveis-de-testes-abordados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Níveis de Testes Abordados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-testes-abordados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de Testes Abordados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tecnicas-de-teste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Técnicas de teste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ambientes-de-testes-e-integracao-continua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ambientes de Testes e Integração Contínua
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ambientes de Testes e Integração Contínua">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integracao-continua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integração contínua
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formas-de-analise-dos-testes-propostos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formas de Análise dos Testes Propostos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analise-de-resultados-e-logica-do-roteiro-de-testes-previsto-vs-realizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Análise de Resultados e Lógica do Roteiro de Testes (Previsto vs. Realizado)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roteiro-de-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roteiro de Testes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roteiro de Testes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ct01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT07
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suite-automatizada-de-testes-de-sistema-e2e-com-playwright" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suíte Automatizada de Testes de Sistema (E2E com Playwright)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Suíte Automatizada de Testes de Sistema (E2E com Playwright)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arquitetura-e-configuracao-da-suite-basesystemtestcase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitetura e Configuração da Suíte (BaseSystemTestCase)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapeamento-dos-casos-de-teste-automatizados-ct01-ao-ct07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapeamento dos Casos de Teste Automatizados (CT01 ao CT07)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mapeamento dos Casos de Teste Automatizados (CT01 ao CT07)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ct01-autenticacao-cadastro-e-perfil-ct01authenticationsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. CT01 — Autenticação, Cadastro e Perfil (CT01AuthenticationSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ct02-catalogo-registro-busca-e-avaliacao-de-livros-ct02bookcatalogsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. CT02 — Catálogo, Registro, Busca e Avaliação de Livros (CT02BookCatalogSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-ct03-manter-comunidade-e-interface-da-pagina-ct03communitymanagementsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CT03 — Manter Comunidade e Interface da Página (CT03CommunityManagementSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ct04-metas-de-leitura-manter-e-moderar-forum-ct04readinggoalsandforumsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. CT04 — Metas de Leitura, Manter e Moderar Fórum (CT04ReadingGoalsAndForumSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-ct05-registro-de-progresso-livro-lido-pagina-de-leitura-e-ofensivas-ct05readingprogressandstreaksystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. CT05 — Registro de Progresso, Livro Lido, Página de Leitura e Ofensivas (CT05ReadingProgressAndStreakSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-ct06-insignias-recomendacoes-por-tema-e-notificacoes-ct06badgesrecommendationsandnotificationssystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. CT06 — Insígnias, Recomendações por Tema e Notificações (CT06BadgesRecommendationsAndNotificationsSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-ct07-gestao-administrativa-e-inicializacao-via-seed-ct07administrativemanagementandseedsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. CT07 — Gestão Administrativa e Inicialização via Seed (CT07AdministrativeManagementAndSeedSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testes-transversais-de-responsividade-responsivedesignsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes Transversais de Responsividade (ResponsiveDesignSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testes-de-robustez-borda-e-quebra-sitebreakingedgecasessystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes de Robustez, Borda e Quebra (SiteBreakingEdgeCasesSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Arquitetura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/representacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representação Arquitetural
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/metas-restricoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metas e Restrições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/visoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lista de atas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sprints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sprints/sprint7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribuir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Como contribuir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#niveis-de-testes-abordados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Níveis de Testes Abordados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-testes-abordados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de Testes Abordados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tecnicas-de-teste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Técnicas de teste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ambientes-de-testes-e-integracao-continua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ambientes de Testes e Integração Contínua
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ambientes de Testes e Integração Contínua">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integracao-continua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integração contínua
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formas-de-analise-dos-testes-propostos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formas de Análise dos Testes Propostos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analise-de-resultados-e-logica-do-roteiro-de-testes-previsto-vs-realizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Análise de Resultados e Lógica do Roteiro de Testes (Previsto vs. Realizado)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roteiro-de-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roteiro de Testes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roteiro de Testes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ct01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT02
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT05
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT07
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suite-automatizada-de-testes-de-sistema-e2e-com-playwright" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suíte Automatizada de Testes de Sistema (E2E com Playwright)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Suíte Automatizada de Testes de Sistema (E2E com Playwright)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arquitetura-e-configuracao-da-suite-basesystemtestcase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitetura e Configuração da Suíte (BaseSystemTestCase)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapeamento-dos-casos-de-teste-automatizados-ct01-ao-ct07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapeamento dos Casos de Teste Automatizados (CT01 ao CT07)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mapeamento dos Casos de Teste Automatizados (CT01 ao CT07)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ct01-autenticacao-cadastro-e-perfil-ct01authenticationsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. CT01 — Autenticação, Cadastro e Perfil (CT01AuthenticationSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ct02-catalogo-registro-busca-e-avaliacao-de-livros-ct02bookcatalogsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. CT02 — Catálogo, Registro, Busca e Avaliação de Livros (CT02BookCatalogSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-ct03-manter-comunidade-e-interface-da-pagina-ct03communitymanagementsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CT03 — Manter Comunidade e Interface da Página (CT03CommunityManagementSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ct04-metas-de-leitura-manter-e-moderar-forum-ct04readinggoalsandforumsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. CT04 — Metas de Leitura, Manter e Moderar Fórum (CT04ReadingGoalsAndForumSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-ct05-registro-de-progresso-livro-lido-pagina-de-leitura-e-ofensivas-ct05readingprogressandstreaksystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. CT05 — Registro de Progresso, Livro Lido, Página de Leitura e Ofensivas (CT05ReadingProgressAndStreakSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-ct06-insignias-recomendacoes-por-tema-e-notificacoes-ct06badgesrecommendationsandnotificationssystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. CT06 — Insígnias, Recomendações por Tema e Notificações (CT06BadgesRecommendationsAndNotificationsSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-ct07-gestao-administrativa-e-inicializacao-via-seed-ct07administrativemanagementandseedsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. CT07 — Gestão Administrativa e Inicialização via Seed (CT07AdministrativeManagementAndSeedSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testes-transversais-de-responsividade-responsivedesignsystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes Transversais de Responsividade (ResponsiveDesignSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testes-de-robustez-borda-e-quebra-sitebreakingedgecasessystemtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes de Robustez, Borda e Quebra (SiteBreakingEdgeCasesSystemTest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="testes-de-software">Testes de Software<a class="headerlink" href="#testes-de-software" title="Permanent link">&para;</a></h1>
+<p>Resumo do documento <em>CoLecture: Visão do Produto e do Projeto</em>, <strong>versão 1.3</strong> (24/11/2026). <a href="../../documentos/visao-do-produto-e-do-projeto.pdf" rel="noopener" target="_blank">Baixar o PDF completo</a>.</p>
+<p>A garantia da qualidade do software CoLecture apoia-se em um processo estruturado de verificação e validação, cujo objetivo é assegurar que as funcionalidades desenvolvidas atendam rigorosamente aos requisitos funcionais e não funcionais estabelecidos na declaração de escopo (PRESSMAN; MAXIM, 2016). A estratégia de testes abrange múltiplos níveis, tipos de avaliação e ambientes integrados ao fluxo de controle de versão da equipe.</p>
+<h2 id="niveis-de-testes-abordados">Níveis de Testes Abordados<a class="headerlink" href="#niveis-de-testes-abordados" title="Permanent link">&para;</a></h2>
+<p>A verificação do sistema é conduzida em três níveis complementares:</p>
+<ol>
+<li><strong>Testes Unitários:</strong> Focam na validação isolada de componentes individuais do back-end e regras de negócio codificadas em Python/Django, tais como funções de cálculo da média de avaliação dos livros, algoritmo de contagem de ofensivas (streaks) diárias e regras de permissão por perfil de acesso (Cliente, Moderador e Administrador).</li>
+<li><strong>Testes de Integração:</strong> comunicação entre os módulos, incluindo persistência e consulta no SQLite, integração das views com as rotas (URLconf) e os models, e sincronização entre ações nos fóruns e as metas de leitura ativas. Inclui os testes automatizados que simulam requisições HTTP com o <code>django.test.Client</code> (sem navegador nem interface gráfica), como o CT01 e o CT07 (<code>accounts/tests.py</code>): eles exercitam rota, view, formulário, model e banco em conjunto, mas não a interface renderizada.</li>
+<li><strong>Testes de Sistema:</strong> comportamento do software como um todo, na perspectiva do usuário final, com jornadas completas (cadastro de novo leitor, entrada em comunidade, registro diário de páginas lidas e alcance de metas colaborativas) pela interface responsiva. Só é classificado neste nível o teste executado pela interface, seja manualmente no navegador, seja por ferramenta de automação de interface (como Selenium ou Playwright).</li>
+</ol>
+<h2 id="tipos-de-testes-abordados">Tipos de Testes Abordados<a class="headerlink" href="#tipos-de-testes-abordados" title="Permanent link">&para;</a></h2>
+<p>Os testes categorizam-se de acordo com o objetivo da avaliação:</p>
+<p>● <strong>Testes Funcionais:</strong> Destinados a validar se as saídas produzidas pela aplicação correspondem aos comportamentos especificados nos requisitos (R01 a R21) (CT06 cobre R21). Cobrem o fluxo de autenticação, operações de cadastro e filtragem no catálogo de livros, gerenciamento de membros em comunidades, moderação de tópicos em fóruns e concessão de insígnias de progresso.<br />
+● <strong>Testes Não Funcionais:</strong> Avaliam critérios qualitativos e operacionais do sistema. Compreendem a checagem da responsividade da interface web em diferentes resoluções e telas, a verificação da integridade das sementes de inicialização do banco (seeds) e o envio correto de notificações e logs do sistema (R21).  </p>
+<h2 id="tecnicas-de-teste">Técnicas de teste<a class="headerlink" href="#tecnicas-de-teste" title="Permanent link">&para;</a></h2>
+<p>Os casos de teste combinam técnicas de caixa-preta e de caixa-branca (Pressman e Maxim, 2016):</p>
+<p><em>Quadro 21: Técnicas de teste aplicadas.</em></p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como é aplicada</th>
+<th>Exemplos no projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Caixa-preta</strong></td>
+<td>O teste usa apenas as entradas e as saídas previstas nos requisitos, sem depender do código interno. É a base dos testes de integração com o <code>django.test.Client</code> e dos testes de sistema pela interface</td>
+<td>Login com credenciais válidas e inválidas (CT01); jornadas completas pelo navegador em system_tests (CT01 a CT07)</td>
+</tr>
+<tr>
+<td><strong>Partição de equivalência</strong></td>
+<td>As entradas são divididas em classes válidas e inválidas, e cada classe é testada com ao menos um valor representativo. Nos testes, os métodos costumam vir em pares VALID e INVALID</td>
+<td>Nota da avaliação: válida (1 a 5) e inválida (texto, 6.0 ou 9.0) (CT02); criação e edição de meta com dados válidos e inválidos e com e sem permissão (CT04)</td>
+</tr>
+<tr>
+<td><strong>Análise de valor-limite</strong></td>
+<td>São testados os valores nas bordas de cada classe, onde os erros são mais frequentes</td>
+<td>Notas 1.0 e 5.0 aceitas e 6.0 recusada (CT02); páginas lidas igual a zero e maior que o total do livro, progresso menor ou igual ao anterior e data de amanhã recusados (CT05); ofensiva mantida com leitura de ontem e zerada ao faltar um dia (CT05)</td>
+</tr>
+<tr>
+<td><strong>Caixa-branca</strong></td>
+<td>O teste é escrito a partir da lógica interna (models, services e regras de validação), para percorrer os caminhos e as condições do código</td>
+<td>Algoritmo de contagem da ofensiva em ProfileStreakModelTests; validações do model ReadingSession em ReadingSessionModelTests; regras de participação em metas do GoalService (CT04)</td>
+</tr>
+</tbody>
+</table>
+<p>Os testes de sistema também incluem cenários de robustez (<code>SiteBreakingEdgeCasesSystemTest</code>), que tentam quebrar o site com dados duplicados, valores negativos, mensagens em branco e URLs inexistentes ou malformadas.</p>
+<h2 id="ambientes-de-testes-e-integracao-continua">Ambientes de Testes e Integração Contínua<a class="headerlink" href="#ambientes-de-testes-e-integracao-continua" title="Permanent link">&para;</a></h2>
+<p>Os ambientes de testes estão estritamente vinculados ao fluxo de trabalho Git e à política de branches estipulada na Seção 3 deste documento:</p>
+<p>● <strong>Ambiente de Desenvolvimento Local:</strong> Espaço individual em que desenvolvedores e analistas de qualidade executam suítes de testes unitários e de integração antes da submissão de código (commit).<br />
+● <strong>Branch sprintN (sprint1 a sprint7) (Ambiente de Homologação e Integração):</strong> Canal centralizador onde os testes de integração e de sistema são executados para validar a fusão de novos recursos. Nenhuma funcionalidade é integrada à branch de produção sem a aprovação completa nos testes aplicados na sprintN.<br />
+● <strong>Branch main (Ambiente de Produção/Entrega):</strong> Alvo da entrega final ao término de cada sprint. Recebe apenas código devidamente testado, auditado pela equipe de qualidade e aprovado pelo Dono do Produto (Product Owner), garantindo estabilidade e ausência de regressões no produto entregue.  </p>
+<h3 id="integracao-continua">Integração contínua<a class="headerlink" href="#integracao-continua" title="Permanent link">&para;</a></h3>
+<p>A validação automática é feita pelo GitHub Actions, no workflow Testes do Django (<code>.github/workflows/django_tests.yml</code>), adotado a partir da Sprint 7:</p>
+<ol>
+<li><strong>Quando roda:</strong> a cada push em qualquer branch, a cada pull request e manualmente (<code>workflow_dispatch</code>). Assim, todo commit na sprintN e o pull request da sprintN para a main disparam os testes.</li>
+<li><strong>Testes por app (test-apps):</strong> um job para cada app Django (accounts, books, communities, forums, goals, logs, main, notifications e rewards), executados em paralelo com <code>python manage.py test &lt;app&gt;</code>. Um app com falha não interrompe os demais (<code>fail-fast: false</code>), de modo que o relatório mostra todos os apps reprovados de uma vez.</li>
+<li><strong>Testes de sistema (test-system):</strong> instala o navegador Chromium do Playwright e executa <code>python manage.py test system_tests</code>, que percorre as jornadas dos CT01 a CT07 pela interface.</li>
+<li><strong>Ambiente:</strong> Ubuntu com Python 3.14 e as dependências do <code>requirements.txt</code>.</li>
+</ol>
+<p>O pull request da sprintN para a main só é integrado com todos os jobs aprovados, conforme a regra de que nada vai à main sem aprovação completa. Uma falha na CI é tratada como teste reprovado: o defeito é registrado no relatório da sprint, corrigido e retestado até que a execução fique verde.</p>
+<h2 id="formas-de-analise-dos-testes-propostos">Formas de Análise dos Testes Propostos<a class="headerlink" href="#formas-de-analise-dos-testes-propostos" title="Permanent link">&para;</a></h2>
+<p>A eficácia do processo de testes é monitorada por meio do acompanhamento contínuo dos indicadores previstos no plano de medição GQM (Seção 5.1). Utilizam-se as seguintes métricas de análise:</p>
+<p>● <strong>Taxa de Cobertura de Requisitos:</strong> Razão entre os requisitos testados e os implementados em cada sprint, com meta de atingimento de 100%.<br />
+● <strong>Densidade de Defeitos:</strong> nº de testes que falharam ÷ nº de testes da funcionalidade, calculada ao fim de cada sprint, com tolerância máxima de 0,2 (até 20% dos testes da funcionalidade com falha).  </p>
+<h2 id="analise-de-resultados-e-logica-do-roteiro-de-testes-previsto-vs-realizado">Análise de Resultados e Lógica do Roteiro de Testes (Previsto vs. Realizado)<a class="headerlink" href="#analise-de-resultados-e-logica-do-roteiro-de-testes-previsto-vs-realizado" title="Permanent link">&para;</a></h2>
+<p>A execução operacional das validações é estruturada na forma de um Roteiro de Testes (Seção 6.2), composto por casos de testes (CT01 a CT07) derivados dos cenários e requisitos do backlog.</p>
+<p>Cada caso de teste estabelece um comportamento esperado (Resultado Previsto). Durante a bateria de testes, a equipe registra a resposta observada na aplicação (Resultado Realizado). O critério de avaliação obedece à seguinte lógica de controle de qualidade:</p>
+<p>● <strong>Resultado Previsto = Resultado Realizado =&gt; Teste Aprovado (Ausência de defeitos)</strong><br />
+● <strong>Resultado Previsto ≠ Resultado Realizado =&gt; Teste Reprovado (Defeito identificado)</strong>  </p>
+<p>Sempre que o resultado obtido diferir do previsto, um apontamento de defeito é registrado pela equipe e deverá ser corrigido ou na mesma sprint ou na sprint seguinte. A funcionalidade afetada é submetida à correção pela equipe de desenvolvimento e inserida na esteira de retestes até que o Resultado Realizado iguale-se ao Previsto, autorizando a promoção do código para a branch main.</p>
+<h2 id="roteiro-de-testes">Roteiro de Testes<a class="headerlink" href="#roteiro-de-testes" title="Permanent link">&para;</a></h2>
+<p>Para verificar se o CoLecture funciona como o esperado e atende aos requisitos do projeto, elaboramos este roteiro de testes com base nos conceitos de Engenharia de Software (PRESSMAN; MAXIM, 2016). Dividimos as validações nos casos de teste CT01 ao CT07, apresentando os objetivos, as pré-condições e os critérios de aceitação do sistema. O detalhamento completo de cada caso de teste está descrito nos Quadros 18 ao 24 a seguir.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Caso</th>
+<th>Nome</th>
+<th>Requisitos Associados</th>
+<th>Nível do Teste</th>
+<th>Tipo de Teste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><a href="#ct01">CT01</a></td>
+<td>Validação de Autenticação, Cadastro e Perfil</td>
+<td>R01, R02, R03, R04 (Sprint 1)</td>
+<td>Integrado / Sistema</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="#ct02">CT02</a></td>
+<td>Catálogo, Registro, Busca e Avaliação de Livros</td>
+<td>R05, R06, R07, R08 (Sprint 2)</td>
+<td>Integrado / Sistema</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="#ct03">CT03</a></td>
+<td>Manter Comunidade e Interface da Página</td>
+<td>R09, R10 (Sprint 3)</td>
+<td>Sistema</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="#ct04">CT04</a></td>
+<td>Metas de Leitura, Manter e Moderar Fórum</td>
+<td>R11, R12, R13, R14 (Sprint 4)</td>
+<td>Sistema</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="#ct05">CT05</a></td>
+<td>Registro de Progresso, Livro Lido, Página de Leitura e Ofensivas</td>
+<td>R15, R16, R17, R18 (Sprint 5)</td>
+<td>Integrado / Sistema</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="#ct06">CT06</a></td>
+<td>Insígnias, Recomendações por Tema e Notificações</td>
+<td>R19, R20, R21 (parte de notificações) (Sprint 6)</td>
+<td>Sistema</td>
+<td>Funcional e Não Funcional</td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="#ct07">CT07</a></td>
+<td>Gestão Administrativa e Inicialização via Seed</td>
+<td>R02, R03 (Sprint 1 / Gestão Geral)</td>
+<td>Integrado / Sistema</td>
+<td>Funcional e Não Funcional</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ct01">CT01<a class="headerlink" href="#ct01" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 18 – Caso de Teste CT01: Validação de Autenticação, Cadastro e Perfil</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT01</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Validação de Autenticação, Cadastro e Perfil</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R01, R02, R03, R04 (Sprint 1)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Garantir que o usuário consiga criar uma conta, realizar login com credenciais válidas, efetuar logout e editar suas informações na página de perfil.</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Integrado / Sistema (coberto via <code>django.test.Client</code> em <code>accounts/tests.py</code> e via interface Playwright em <code>CT01AuthenticationSystemTest</code>)</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Aplicação no ar e página de login/cadastro acessível.</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> O usuário cria a conta, acessa a plataforma e atualiza dados do perfil com sucesso.<br><strong>Rejeitado:</strong> Erro ao autenticar credenciais válidas ou falha ao salvar alterações de perfil.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint1</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint1.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>1 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 18 descreve o caso de teste CT01, que cobre os requisitos da Sprint 1 (R01 a R04). Ele combina os níveis de integração (via <code>django.test.Client</code> em <code>accounts/tests.py</code>) e de sistema (com Playwright em <code>CT01AuthenticationSystemTest</code>), do tipo funcional, que verifica se o usuário consegue criar uma conta, entrar e sair da plataforma e editar o próprio perfil. O teste é aceito quando todo esse fluxo é concluído com sucesso e rejeitado se houver erro na autenticação de credenciais válidas ou falha ao salvar o perfil.</p>
+<h3 id="ct02">CT02<a class="headerlink" href="#ct02" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 19 – Caso de Teste CT02: Catálogo, Registro, Busca e Avaliação de Livros</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT02</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Catálogo, Registro, Busca e Avaliação de Livros</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R05, R06, R07, R08 (Sprint 2)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Validar as páginas de registro e pesquisa, o cadastro de livros inexistentes, os filtros do catálogo e o sistema de avaliação (nota 1-5, resenhas e média do livro).</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Integrado / Sistema</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Usuário autenticado e catálogo populado para buscas.</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> O livro é registrado na página dedicada, aparece nos filtros de busca e permite receber nota (1-5) e resenha, calculando a média corretamente.<br><strong>Rejeitado:</strong> Livro não cadastrado, falha nos filtros da busca ou erro no cálculo da média das avaliações.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint2</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint2.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>1,5 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 19 descreve o caso de teste CT02, referente aos requisitos da Sprint 2 (R05 a R08). Ele combina os níveis de integração e de sistema para validar o cadastro de livros ainda inexistentes, a busca e os filtros do catálogo e o sistema de avaliação, incluindo o cálculo da média das notas. A rejeição ocorre se o livro não for cadastrado, se os filtros falharem ou se a média for calculada incorretamente.</p>
+<h3 id="ct03">CT03<a class="headerlink" href="#ct03" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 20 – Caso de Teste CT03: Manter Comunidade e Interface da Página</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT03</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Manter Comunidade e Interface da Página</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R09, R10 (Sprint 3)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Validar a página de comunidade e todas as ações de "manter": criação, configuração de privacidade (aberta/fechada), aprovação e remoção de membros e exclusão/arquivamento da comunidade.</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Usuário autenticado no sistema com perfil de Leitor/Cliente.</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> A página da comunidade exibe todas as informações e o moderador consegue gerenciar membros, aprovar solicitações ou excluir a comunidade.<br><strong>Rejeitado:</strong> Falha ao carregar a página da comunidade ou negação de acesso nas funções do moderador.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint3</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint3.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>2,5 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 20 descreve o caso de teste CT03, que valida os requisitos R09 e R10 da Sprint 3. O teste verifica a página da comunidade e as ações de manutenção, como criação, definição de privacidade, aprovação e remoção de membros e exclusão ou arquivamento. Parte-se de um usuário autenticado com perfil de leitor, e o teste é rejeitado se a página não carregar ou se o moderador não tiver acesso às suas funções.</p>
+<h3 id="ct04">CT04<a class="headerlink" href="#ct04" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 21 – Caso de Teste CT04: Metas de Leitura, Manter e Moderar Fórum</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT04</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Metas de Leitura, Manter e Moderar Fórum</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R11, R12, R13, R14 (Sprint 4)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Testar a criação de metas por capítulos, a visualização de metas ativas/encerradas, a criação/arquivamento de fóruns por meta e as ferramentas de moderação (fixar, trancar, editar e excluir tópicos).</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Comunidade criada e usuário autenticado como Moderador.</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> A meta é criada com datas/capítulos, o progresso é listado na visão de metas ativas/encerradas e o moderador consegue fixar/trancar/editar/excluir tópicos do fórum.<br><strong>Rejeitado:</strong> Metas não diferenciam status ativo/encerrado ou falha nas permissões de moderação do fórum.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint4</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint4.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>4,5 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 21 descreve o caso de teste CT04, que abrange os requisitos R11 a R14 da Sprint 4. Com uma comunidade já criada e um moderador autenticado, verifica-se a criação de metas por capítulos, a separação entre metas ativas e encerradas, a criação e o arquivamento dos fóruns de cada meta e as ferramentas de moderação (fixar, trancar, editar e excluir tópicos).</p>
+<h3 id="ct05">CT05<a class="headerlink" href="#ct05" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 22 – Caso de Teste CT05: Registro de Progresso, Livro Lido, Página de Leitura e Ofensivas</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT05</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Registro de Progresso, Livro Lido, Página de Leitura e Ofensivas</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R15, R16, R17, R18 (Sprint 5)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Validar a página de leitura com abas distintas (leitura do dia vs. livros já lidos), o registro diário de progresso, a marcação do livro como lido e o cálculo das ofensivas (pessoal e da comunidade).</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Integrado / Sistema</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Usuário possui livros vinculados à sua conta ("em andamento" ou "lidos").</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> A página de leitura alterna corretamente entre as abas, o progresso/livro lido é registrado com data/porcentagem e a ofensiva (streak) acumula os dias consecutivos.<br><strong>Rejeitado:</strong> Erro de navegação entre abas, falha ao registrar status "lido" ou cálculo incorreto da ofensiva.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint5</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint5.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>5 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 22 descreve o caso de teste CT05, que valida os requisitos R15 a R18 da Sprint 5. O teste, nos níveis de integração e de sistema, confere a navegação entre as abas da página de leitura, o registro diário de progresso, a marcação de livros como lidos e o cálculo das ofensivas pessoal e da comunidade. Ele é rejeitado se houver erro entre as abas, falha no registro do status ou cálculo incorreto da ofensiva.</p>
+<h3 id="ct06">CT06<a class="headerlink" href="#ct06" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 23 – Caso de Teste CT06: Insígnias, Recomendações por Tema e Notificações</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT06</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Insígnias, Recomendações por Tema e Notificações</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R19, R20, R21 (parte de notificações) (Sprint 6)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Avaliar a atribuição de insígnias/conquistas, as sugestões do motor de recomendação por temas/tags e o envio de notificações do sistema (aprovações em comunidades, novos ciclos de metas).</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional e Não Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Histórico de leituras/avaliações no perfil e ações disparadoras de notificação disponíveis.</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> O leitor recebe insígnias ao bater conquistas, visualiza recomendações alinhadas ao seu perfil e recebe alertas/notificações de aprovações e novos ciclos.<br><strong>Rejeitado:</strong> Recomendações desconexas com o perfil, não concessão de insígnias devidas ou falha no envio de notificações.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint6</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint6.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>1,5 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 23 descreve o caso de teste CT06, que cobre os requisitos R19, R20 e a parte de notificações do R21, da Sprint 6. Por envolver também o envio de notificações, é classificado como funcional e não funcional. São avaliadas a concessão de insígnias, a aderência das recomendações ao perfil do leitor e o envio de alertas de aprovações e de novos ciclos.</p>
+<h3 id="ct07">CT07<a class="headerlink" href="#ct07" title="Permanent link">&para;</a></h3>
+<p><em>Quadro 24 – Caso de Teste CT07: Gestão Administrativa e Inicialização via Seed</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código do Teste</td>
+<td>CT07</td>
+</tr>
+<tr>
+<td>Nome do Teste</td>
+<td>Gestão Administrativa e Inicialização via Seed</td>
+</tr>
+<tr>
+<td>Requisitos Associados</td>
+<td>R02, R03 (Sprint 1 / Gestão Geral)</td>
+</tr>
+<tr>
+<td>Objetivo do Teste</td>
+<td>Validar a criação automática do perfil Administrador via seed/migration no banco zerado e testar os privilégios de editar, bloquear usuários.</td>
+</tr>
+<tr>
+<td>Nível do Teste</td>
+<td>Integrado / Sistema (coberto via <code>django.test.Client</code> em <code>accounts/tests.py</code> e via interface Playwright em <code>CT07AdministrativeManagementAndSeedSystemTest</code>)</td>
+</tr>
+<tr>
+<td>Tipo de Teste</td>
+<td>Funcional e Não Funcional</td>
+</tr>
+<tr>
+<td>Precondições</td>
+<td>Banco inicializado com migrações (<code>python manage.py migrate</code>).</td>
+</tr>
+<tr>
+<td>Critério de Aceito / Rejeitado</td>
+<td><strong>Aceito:</strong> O admin realiza login com as credenciais padrão do sistema e consegue executar ações restritas (editar, adicionar e remover usuários no Django Admin, além de auditar logs).<br><strong>Rejeitado:</strong> Falha na geração do admin via seed, erro no acesso às telas administrativas ou ausência de permissões adequadas na interface.</td>
+</tr>
+<tr>
+<td>Responsável pela execução</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Letícia (líder de Qualidade)</td>
+</tr>
+<tr>
+<td>Ambiente de execução</td>
+<td>Local e branch sprint7</td>
+</tr>
+<tr>
+<td>Registro dos resultados</td>
+<td>docs/sprints/sprint7.md</td>
+</tr>
+<tr>
+<td>Esforço estimado</td>
+<td>1 h</td>
+</tr>
+</tbody>
+</table>
+<p>O Quadro 24 descreve o caso de teste CT07, que retoma os requisitos R02 e R03 com foco na administração do sistema. O teste valida se as migrações criam o superusuário padrão e, na suíte automatizada de sistema com Playwright, confere as operações completas de CRUD de usuários, supervisão de livros e comunidades no Django Admin, bloqueio de leitores comuns e geração dos logs de auditoria (<code>AuditLog</code>).</p>
+<h2 id="suite-automatizada-de-testes-de-sistema-e2e-com-playwright">Suíte Automatizada de Testes de Sistema (E2E com Playwright)<a class="headerlink" href="#suite-automatizada-de-testes-de-sistema-e2e-com-playwright" title="Permanent link">&para;</a></h2>
+<p>A automação dos testes de sistema do CoLecture é implementada em Python com a biblioteca <strong>Playwright</strong> (<code>playwright.sync_api</code>), executada sob a infraestrutura do Django através de <code>StaticLiveServerTestCase</code>. Diferente dos testes de integração tradicionais executados com <code>django.test.Client</code> (que operam estritamente no ciclo requisição/resposta HTTP em memória sem renderizar JavaScript, CSS ou layouts visuais), a suíte de sistema inicializa uma instância real do servidor web e instancia um navegador Chromium headless para simular fielmente a experiência do usuário final.</p>
+<h3 id="arquitetura-e-configuracao-da-suite-basesystemtestcase">Arquitetura e Configuração da Suíte (<code>BaseSystemTestCase</code>)<a class="headerlink" href="#arquitetura-e-configuracao-da-suite-basesystemtestcase" title="Permanent link">&para;</a></h3>
+<p>Todos os testes de sistema herdam da classe base <code>BaseSystemTestCase</code>, que centraliza o ciclo de vida do navegador, tratamento de assincronia, auditoria visual e rotinas auxiliares:</p>
+<ol>
+<li><strong>Ciclo de Vida do Navegador (<code>setUpClass</code> / <code>tearDownClass</code>):</strong> Inicializa o processo do Playwright e dispara uma instância do Chromium com os argumentos de segurança apropriados (<code>--disable-web-security</code>). O modo de execução pode ser alternado de <em>headless</em> (padrão em CI/CD) para <em>headed</em> (com interface visível para depuração local) através da variável de ambiente <code>HEADED=1</code>.</li>
+<li><strong>Contexto e Resolução de Tela:</strong> Cada método de teste recebe um contexto isolado (<code>new_context</code>) com viewport padrão Desktop de <strong>1366 × 768 pixels</strong>, garantindo isolamento de cookies, storage e cache entre os testes.</li>
+<li><strong>Compatibilidade de ORM e Loop de Eventos:</strong> Define <code>DJANGO_ALLOW_ASYNC_UNSAFE="true"</code> para viabilizar operações síncronas de consulta e criação no ORM do Django durante a execução dos scripts controlados pelo Playwright.</li>
+<li><strong>Auditoria Visual com Captura Automática de Screenshots:</strong> Em caso de falha de qualquer asserção, o método <code>tearDown</code> detecta o erro via <code>_outcome</code> e grava automaticamente um print em tela cheia na pasta <code>screenshots/&lt;nome_do_metodo&gt;.png</code>, simplificando a identificação imediata de regressões visuais ou quebras de renderização.</li>
+<li><strong>Métodos Utilitários (Helpers de ORM e UI):</strong> A classe base disponibiliza helpers para preparação rápida de dados no banco e interações padronizadas na interface:</li>
+<li><code>create_user(...)</code>: Cria usuário e <code>Profile</code> associado diretamente via ORM;</li>
+<li><code>login_via_ui(username, password)</code>: Preenche o formulário de login (<code>#login-form</code>), submete e aguarda o estado <code>networkidle</code>;</li>
+<li><code>logout_via_ui()</code>: Submete o botão de saída (<code>.logout-form button[type='submit']</code>) e aguarda o redirecionamento;</li>
+<li><code>create_book(...)</code> e <code>create_community(...)</code>: Instanciam entidades no catálogo e no módulo de comunidades via ORM.</li>
+</ol>
+<h3 id="mapeamento-dos-casos-de-teste-automatizados-ct01-ao-ct07">Mapeamento dos Casos de Teste Automatizados (CT01 ao CT07)<a class="headerlink" href="#mapeamento-dos-casos-de-teste-automatizados-ct01-ao-ct07" title="Permanent link">&para;</a></h3>
+<p>A suíte cobre os casos de teste de negócio do projeto através das seguintes classes e métodos:</p>
+<h4 id="1-ct01-autenticacao-cadastro-e-perfil-ct01authenticationsystemtest">1. CT01 — Autenticação, Cadastro e Perfil (<code>CT01AuthenticationSystemTest</code>)<a class="headerlink" href="#1-ct01-autenticacao-cadastro-e-perfil-ct01authenticationsystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R01, R02, R03 e R04 (Sprint 1).</em></p>
+<ul>
+<li><code>test_user_registration_success</code>: Preenche o formulário de cadastro (<code>#register-form</code>), verifica o redirecionamento para <code>/user/login/</code> e confirma a persistência do novo usuário no banco de dados.</li>
+<li><code>test_login_valid_credentials</code>: Realiza autenticação com credenciais válidas via interface e valida a exibição do nome do usuário logado no elemento <code>#user-name</code> da página de perfil.</li>
+<li><code>test_login_invalid_credentials_fails_with_message</code>: Tenta autenticação com senha incorreta e verifica a renderização da mensagem de erro de credenciais inválidas na caixa <code>.messages</code>.</li>
+<li><code>test_logout</code>: Executa logout pela interface e confirma o redirecionamento ao tentar acessar a rota protegida <code>/user/profile/</code>.</li>
+<li><code>test_edit_profile_data_reflected</code>: Altera nome, sobrenome e e-mail no formulário <code>/user/profile/editProfile/</code> e confirma que os novos valores são refletidos imediatamente na visualização do perfil.</li>
+<li><code>test_protected_route_redirects_to_login</code>: Acessa a rota restrita <code>/user/profile/</code> sem autenticação e verifica o redirecionamento correto com parâmetro <code>?next=/user/profile/</code>.</li>
+<li><code>test_responsive_mobile_and_desktop</code>: Garante que elementos fundamentais (nome do usuário e botão de logout) permanecem visíveis e funcionais tanto em Desktop (1366×768) quanto em Mobile (375×812).</li>
+</ul>
+<h4 id="2-ct02-catalogo-registro-busca-e-avaliacao-de-livros-ct02bookcatalogsystemtest">2. CT02 — Catálogo, Registro, Busca e Avaliação de Livros (<code>CT02BookCatalogSystemTest</code>)<a class="headerlink" href="#2-ct02-catalogo-registro-busca-e-avaliacao-de-livros-ct02bookcatalogsystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R05, R06, R07 e R08 (Sprint 2).</em></p>
+<ul>
+<li><code>test_register_book_form</code>: Registra um livro inexistente pelo formulário <code>/books/register/</code> (título, autor, ISBN, páginas, gênero e sinopse) e atesta a presença do registro na base de dados.</li>
+<li><code>test_search_books_by_title_author_and_genre</code>: Registra livros de teste e executa buscas na página <code>/search</code>, validando os filtros dinâmicos de busca por título, autor e gênero literário no <code>#bookList</code>.</li>
+<li><code>test_review_book_and_rating_average</code>: Dois leitores autenticados submetem avaliações sucessivas (notas 4.0 e 5.0 com resenhas em texto) para o mesmo livro, verificando a renderização dos comentários e a atualização correta do cálculo da média (<code>4.5 (2 avaliações)</code>).</li>
+<li><code>test_invalid_rating_rejected</code>: Injeta uma nota inválida (6.0) no campo oculto via JavaScript no DOM; o teste assegura que o sistema rejeita a submissão e não persiste a avaliação inválida no banco de dados.</li>
+</ul>
+<h4 id="3-ct03-manter-comunidade-e-interface-da-pagina-ct03communitymanagementsystemtest">3. CT03 — Manter Comunidade e Interface da Página (<code>CT03CommunityManagementSystemTest</code>)<a class="headerlink" href="#3-ct03-manter-comunidade-e-interface-da-pagina-ct03communitymanagementsystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R09 e R10 (Sprint 3).</em></p>
+<ul>
+<li><code>test_create_community</code>: Cria uma comunidade com visibilidade pública via interface gráfica e valida sua persistência no banco.</li>
+<li><code>test_community_page_displays_details</code>: Acessa a página da comunidade e confirma a exibição estruturada do título (<code>#community-name</code>), livro associado (<code>.community-book</code>) e dados do criador (<code>.details</code>).</li>
+<li><code>test_private_community_join_request_and_moderator_approval</code>: Valida o fluxo de comunidade fechada: usuário solicita entrada, moderador visualiza a solicitação no painel de gestão (<code>/manage/</code>) e aceita o pedido, alterando o status do vínculo para <code>ACTIVE</code>.</li>
+<li><code>test_moderator_promotes_bans_and_archives_community</code>: Valida as funções de moderação: promoção de membro comum a moderador, banimento de membro indisciplinado e arquivamento da comunidade via modal de confirmação.</li>
+<li><code>test_common_reader_cannot_see_or_access_moderator_actions</code>: Atesta que leitores sem privilégios não visualizam botões de gerenciamento e recebem código de status HTTP 403 (Forbidden) ao forçar o acesso direto à rota administrativa.</li>
+<li><code>test_responsive_mobile_and_desktop</code>: Valida a integridade visual da interface de comunidades em resoluções desktop e mobile.</li>
+</ul>
+<h4 id="4-ct04-metas-de-leitura-manter-e-moderar-forum-ct04readinggoalsandforumsystemtest">4. CT04 — Metas de Leitura, Manter e Moderar Fórum (<code>CT04ReadingGoalsAndForumSystemTest</code>)<a class="headerlink" href="#4-ct04-metas-de-leitura-manter-e-moderar-forum-ct04readinggoalsandforumsystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R11, R12, R13 e R14 (Sprint 4).</em></p>
+<ul>
+<li><code>test_create_collective_goal_and_automatic_enrollment</code>: O moderador cria uma meta coletiva por número de páginas; o teste valida a auto-inscrição do moderador e de todos os membros ativos da comunidade na meta (<code>GoalParticipation</code>), além da criação automática do fórum de discussão associado.</li>
+<li><code>test_goal_tabs_active_and_concluded</code>: Verifica a separação das metas entre as abas de ativas (<code>#panel-active</code>) e concluídas/encerradas (<code>#panel-closed</code>).</li>
+<li><code>test_forum_post_and_reply_message</code>: Simula a interação entre dois leitores: postagem de mensagem e réplica com citação através da barra de resposta (<code>#replyBar</code>).</li>
+<li><code>test_moderator_edits_locks_pins_forum_and_delete_gap</code>: Moderador edita o nome do fórum e altera o status para bloqueado/trancado (<code>LOCKED</code>), verificando a exibição do aviso <code>#lockedNotice</code> e a ocultação do compositor de mensagens (<code>#composer</code>).</li>
+<li><code>test_common_reader_cannot_moderate_forum</code>: Garante que usuários regulares não visualizam ferramentas de edição do fórum e recebem HTTP 403 ao requisitar a rota de alteração.</li>
+</ul>
+<h4 id="5-ct05-registro-de-progresso-livro-lido-pagina-de-leitura-e-ofensivas-ct05readingprogressandstreaksystemtest">5. CT05 — Registro de Progresso, Livro Lido, Página de Leitura e Ofensivas (<code>CT05ReadingProgressAndStreakSystemTest</code>)<a class="headerlink" href="#5-ct05-registro-de-progresso-livro-lido-pagina-de-leitura-e-ofensivas-ct05readingprogressandstreaksystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R15, R16, R17 e R18 (Sprint 5).</em></p>
+<ul>
+<li><code>test_shelf_tabs_navigation</code>: Valida a navegação e filtragem na estante virtual entre as abas "Todos", "Lendo", "Lido" e "Quero ler".</li>
+<li><code>test_register_daily_reading_session</code>: Submete uma sessão de leitura com páginas lidas e minutos gastos via formulário modal na página <code>/books/reading/</code>, confirmando o registro em <code>ReadingSession</code>.</li>
+<li><code>test_mark_book_as_read</code>: Altera o status de um livro diretamente para "Lido" através do modal de tags da estante.</li>
+<li><code>test_streak_calculation_and_future_date_rejected</code>: Verifica as regras de cálculo da ofensiva (incremento com dias consecutivos, manutenção em leituras no mesmo dia) e certifica que datas futuras disparam exceção (<code>ValueError</code>).</li>
+<li><code>test_responsive_mobile_and_desktop</code>: Testa a visualização dos cards e estante nas resoluções desktop e mobile.</li>
+</ul>
+<h4 id="6-ct06-insignias-recomendacoes-por-tema-e-notificacoes-ct06badgesrecommendationsandnotificationssystemtest">6. CT06 — Insígnias, Recomendações por Tema e Notificações (<code>CT06BadgesRecommendationsAndNotificationsSystemTest</code>)<a class="headerlink" href="#6-ct06-insignias-recomendacoes-por-tema-e-notificacoes-ct06badgesrecommendationsandnotificationssystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R19, R20 e R21 (Sprint 6).</em></p>
+<ul>
+<li><code>test_badge_awarded_on_criterion_met</code>: Verifica a atribuição automática da insígnia "Primeira Faísca" após o primeiro progresso de leitura registrado e sua exibição na galeria <code>/rewards/insignias/</code>.</li>
+<li><code>test_recommendations_based_on_user_preferences</code>: Comprova que livros avaliados positivamente pelo usuário alimentam a seção de recomendações (<code>#recommendations</code>) na página de busca, sugerindo obras de mesmo gênero.</li>
+<li><code>test_notification_on_community_approval_and_popup</code>: Testa o disparo de notificação quando um usuário tem sua entrada aprovada em comunidade privada, verificando a contagem no ícone de sino, no modal pop-up e no histórico completo (<code>/notifications/history/</code>).</li>
+<li><code>test_goal_cycle_and_request_notification_gaps</code>: Audita o fluxo de notificações e documenta lacunas de envio em solicitações de entrada.</li>
+</ul>
+<h4 id="7-ct07-gestao-administrativa-e-inicializacao-via-seed-ct07administrativemanagementandseedsystemtest">7. CT07 — Gestão Administrativa e Inicialização via Seed (<code>CT07AdministrativeManagementAndSeedSystemTest</code>)<a class="headerlink" href="#7-ct07-gestao-administrativa-e-inicializacao-via-seed-ct07administrativemanagementandseedsystemtest" title="Permanent link">&para;</a></h4>
+<p><em>Cobre R02 e R03 (Sprint 1 / Gestão Geral).</em></p>
+<ul>
+<li><code>test_default_admin_login</code>: Realiza login com o superusuário padrão criado pela migration/seed inicial do sistema (<code>admin</code>).</li>
+<li><code>test_admin_manages_users_via_django_admin</code>: O administrador executa operações de CRUD de usuários diretamente no painel Django Admin (<code>/admin/auth/user/</code>), criando, editando e removendo contas.</li>
+<li><code>test_admin_manages_communities_and_books</code>: Valida o acesso e listagem de comunidades e livros no painel administrativo.</li>
+<li><code>test_common_reader_denied_admin_access</code>: Comprova que usuários não privilegiados são barrados ao tentar acessar rotas <code>/admin/</code>.</li>
+<li><code>test_audit_log_generation_for_admin_actions</code>: Garante que ações administrativas críticas (como arquivar uma comunidade) geram registros em <code>AuditLog</code> com visualização auditável em <code>/logs/</code> para administradores e restrição HTTP 403 para leitores comuns.</li>
+</ul>
+<hr />
+<h3 id="testes-transversais-de-responsividade-responsivedesignsystemtest">Testes Transversais de Responsividade (<code>ResponsiveDesignSystemTest</code>)<a class="headerlink" href="#testes-transversais-de-responsividade-responsivedesignsystemtest" title="Permanent link">&para;</a></h3>
+<p>Para assegurar a conformidade com requisitos não funcionais de usabilidade e responsividade em múltiplos dispositivos, a suíte conta com testes que percorrem os mesmos fluxos operacionais sob dois viewports padronizados:</p>
+<ul>
+<li><strong>Desktop:</strong> <code>1366 × 768</code> pixels;</li>
+<li><strong>Mobile:</strong> <code>375 × 812</code> pixels (resolução padrão de smartphones modernos).</li>
+</ul>
+<p>Os cenários validados compreendem:</p>
+<ol>
+<li><code>test_ct01_responsiveness_auth_profile</code>: Formulários de login, campos de credenciais, botão de submissão e painel de identificação do perfil de usuário em mobile e desktop.</li>
+<li><code>test_ct03_responsiveness_community_page</code>: Cabeçalho da comunidade, detalhes dos livros, botões de ação e menu de contexto em mobile e desktop.</li>
+<li><code>test_ct05_responsiveness_reading_page</code>: Página de acompanhamento de leitura, campos de páginas/minutos lidos (<code>#rsAmount</code>, <code>#rsMinutes</code>) e botões de registro.</li>
+</ol>
+<hr />
+<h3 id="testes-de-robustez-borda-e-quebra-sitebreakingedgecasessystemtest">Testes de Robustez, Borda e Quebra (<code>SiteBreakingEdgeCasesSystemTest</code>)<a class="headerlink" href="#testes-de-robustez-borda-e-quebra-sitebreakingedgecasessystemtest" title="Permanent link">&para;</a></h3>
+<p>A classe <code>SiteBreakingEdgeCasesSystemTest</code> implementa testes de robustez e caixa-preta agressivos, focados em tentar quebrar o servidor com entradas maliciosas, burla de validação no cliente (DOM injection), violações de regras de negócio e requisições fora do padrão. O objetivo é assegurar que o sistema responda com mensagens amigáveis ou códigos HTTP adequados (como 400 ou 404), <strong>sem sofrer crash ou disparar erro HTTP 500 (Internal Server Error)</strong>:</p>
+<p><em>Quadro 25 – Casos de Teste de Robustez e Borda (Edge Cases).</em></p>
+<table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Vetor de Teste / Quebra</th>
+<th>Comportamento Esperado do Sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_break_registration_with_duplicate_and_mismatched_data</code></td>
+<td>Cadastro com username/e-mail já existentes no banco e senhas digitadas divergentes.</td>
+<td>Permanece na tela <code>/user/register</code>, exibe mensagens de erro em <code>.error</code>, não duplica o usuário no banco e não gera erro 500.</td>
+</tr>
+<tr>
+<td><code>test_break_book_registration_with_negative_pages_and_invalid_isbn</code></td>
+<td>Burla a validação HTML do formulário via injeção JavaScript no DOM (<code>noValidate = true</code>, <code>pages = -50</code> e ISBN malformado).</td>
+<td>O backend bloqueia a criação, o livro com dados corrompidos não é persistido e a página responde com erros de validação sem crash.</td>
+</tr>
+<tr>
+<td><code>test_break_reading_session_with_negative_values</code></td>
+<td>Preenchimento de páginas negativas via interface (<code>#rsAmount = -20</code>) e requisição direta à API via chamada <code>fetch</code> assíncrona com CSRF token.</td>
+<td>A interface exibe aviso de erro (<code>#rsAmountError</code>), a API responde com código HTTP 400 (Bad Request) e nenhuma sessão inválida é salva.</td>
+</tr>
+<tr>
+<td><code>test_break_forum_with_blank_or_whitespace_message</code></td>
+<td>Burla o atributo <code>required</code> do campo de texto via DOM e submete mensagens compostas unicamente por espaços em branco.</td>
+<td>A submissão é bloqueada, e o número de mensagens no fórum permanece inalterado no banco de dados.</td>
+</tr>
+<tr>
+<td><code>test_break_site_with_fuzzing_nonexistent_and_malformed_urls</code></td>
+<td>Fuzzing de URLs com IDs numéricos inexistentes ou exorbitantes (<code>/books/99999999/</code>, <code>/communities/99999999</code>, <code>/forums/99999999</code>).</td>
+<td>O servidor responde com código HTTP 404 limpo (Not Found), sem quebra de execução nem vazamento de stacktrace do Django.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
