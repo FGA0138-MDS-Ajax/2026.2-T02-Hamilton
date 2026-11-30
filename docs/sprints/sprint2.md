@@ -85,7 +85,7 @@ Foram testados **4 dos 4 requisitos planejados**, resultando em uma porcentagem 
 
 **Feature: Interface de edição de livros**
 
-- **O que foi feito:** Ficou pendente adicionar o menu de acesso à edição na página de detalhes do livro (`book_detail.html`) e adaptar o formulário `book_form.html` para exibir título (`Editar Livro`), descrição e botão (`Atualizar`) dinâmicos no modo de edição, redirecionando para a página de detalhes após salvar.
+- **O que faltou:** Ficou pendente adicionar o menu de acesso à edição na página de detalhes do livro (`book_detail.html`) e adaptar o formulário `book_form.html` para exibir título (`Editar Livro`), descrição e botão (`Atualizar`) dinâmicos no modo de edição, redirecionando para a página de detalhes após salvar.
 - **Arquivos/apps:** `books/views.py`, `books/templates/book_detail.html`, `books/templates/book_form.html`
 - **Requisito:** R08
 

@@ -85,13 +85,13 @@ Foram testados **2 dos 2 requisitos planejados**, resultando em uma porcentagem 
 
 **Feature: Integração do painel do moderador**
 
-- **O que foi feito:** O template `moderator.html` foi criado apenas como estrutura estática, ficando pendente conectá-lo à rota `<int:community_id>/manage/` na página da comunidade e integrar na interface a listagem real de membros, aprovação/rejeição de solicitações e gestão de cargos e banimentos.
+- **O que faltou:** O template `moderator.html` foi criado apenas como estrutura estática, ficando pendente conectá-lo à rota `<int:community_id>/manage/` na página da comunidade e integrar na interface a listagem real de membros, aprovação/rejeição de solicitações e gestão de cargos e banimentos.
 - **Arquivos/apps:** `communities/views.py`, `communities/urls.py`, `communities/templates/community_view.html`, `communities/templates/moderator.html`
 - **Requisito:** R09, R10
 
 **Feature: Convite para comunidades privadas**
 
-- **O que foi feito:** Ficou pendente implementar a geração e validação do código de convite para comunidades privadas e integrar o modal de solicitação de entrada por código na página inicial de comunidades.
+- **O que faltou:** Ficou pendente implementar a geração e validação do código de convite para comunidades privadas e integrar o modal de solicitação de entrada por código na página inicial de comunidades.
 - **Arquivos/apps:** `communities/models.py`, `communities/services.py`, `communities/views.py`, `communities/templates/home_community.html`
 - **Requisito:** R09
 

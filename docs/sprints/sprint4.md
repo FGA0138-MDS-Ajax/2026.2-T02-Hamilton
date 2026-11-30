@@ -117,19 +117,19 @@ Foram testados **4 dos 4 requisitos planejados** (além da validação dos 2 req
 
 **Feature: Refatoração do formulário de metas**
 
-- **O que foi feito:** Ficou pendente adicionar o atributo opcional `description` ao modelo `Goal` e ao `GoalForm`, traduzir os rótulos de entrada para português, atribuir automaticamente o livro vinculado à comunidade nas metas coletivas e organizar os tipos de meta em cards com validação do limite de páginas.
+- **O que faltou:** Ficou pendente adicionar o atributo opcional `description` ao modelo `Goal` e ao `GoalForm`, traduzir os rótulos de entrada para português, atribuir automaticamente o livro vinculado à comunidade nas metas coletivas e organizar os tipos de meta em cards com validação do limite de páginas.
 - **Arquivos/apps:** `goals/models.py`, `goals/forms.py`, `goals/services.py`, `goals/templates/goal_form.html`, `communities/static/...`
 - **Requisito:** R11
 
 **Feature: Integração dos fóruns e cards de metas**
 
-- **O que foi feito:** Ficou pendente unificar as views do app `forums` com o template estilizado `communities/forum.html`, corrigir a listagem das metas coletivas na página da comunidade e conectar os cards de metas (`_goal_card.html`) ao fórum de cada meta e à rota de edição.
+- **O que faltou:** Ficou pendente unificar as views do app `forums` com o template estilizado `communities/forum.html`, corrigir a listagem das metas coletivas na página da comunidade e conectar os cards de metas (`_goal_card.html`) ao fórum de cada meta e à rota de edição.
 - **Arquivos/apps:** `forums/views.py`, `forums/services.py`, `communities/templates/forum.html`, `communities/templates/_goal_card.html`, `communities/templates/community_view.html`
 - **Requisito:** R11, R12, R13
 
 **Feature: Convite para comunidades privadas**
 
-- **O que foi feito:** Permaneceu pendente da Sprint 3 a geração do código fixo de convite das comunidades privadas e a implementação da rota de solicitação de entrada via código no modal da página de comunidades.
+- **O que faltou:** Permaneceu pendente da Sprint 3 a geração do código fixo de convite das comunidades privadas e a implementação da rota de solicitação de entrada via código no modal da página de comunidades.
 - **Arquivos/apps:** `communities/models.py`, `communities/services.py`, `communities/views.py`, `communities/templates/community_view.html`, `communities/templates/home_community.html`
 - **Requisito:** R09
 
